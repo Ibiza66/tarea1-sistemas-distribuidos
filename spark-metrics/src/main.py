@@ -9,6 +9,7 @@ from config import (
 
 from mongo_reader import cargar_partidos
 from mongo_writer import guardar_resultados
+from elasticsearch_writer import guardar_resultados_elasticsearch
 
 from preprocessing import (
     partido_valido,
@@ -185,12 +186,16 @@ def ejecutar_procesamiento(sc):
         ]
 
         # ==================================================
-        # CONSULTA 6: PARTIDOS POR PERIODO
+        # CONSULTA 6: PARTIDOS POR PERÍODO
         # ==================================================
 
         resultados_periodos = []
 
-        for tipo_periodo in ["mes", "anio", "temporada"]:
+        for tipo_periodo in [
+            "mes",
+            "anio",
+            "temporada"
+        ]:
 
             consulta_6 = consulta_partidos_por_periodo(
                 partidos_limpios,
@@ -262,6 +267,12 @@ def ejecutar_procesamiento(sc):
         print("\n========== GUARDANDO EN MONGODB ==========")
 
         guardar_resultados(resultados)
+
+        print(
+            "\n========== GUARDANDO EN ELASTICSEARCH =========="
+        )
+
+        guardar_resultados_elasticsearch(resultados)
 
     finally:
 

@@ -20,7 +20,16 @@ MONGO_OUTPUT_COLLECTION = os.getenv(
     "MONGO_OUTPUT_COLLECTION",
     "estadisticas"
 )
+# Elasticsearch
+ELASTICSEARCH_URL = os.getenv(
+    "ELASTICSEARCH_URL",
+    "http://elasticsearch:9200"
+)
 
+ELASTICSEARCH_INDEX_PREFIX = os.getenv(
+    "ELASTICSEARCH_INDEX_PREFIX",
+    "tarea3"
+)
 # Spark
 SPARK_APP_NAME = "AnalisisEncuentros"
 

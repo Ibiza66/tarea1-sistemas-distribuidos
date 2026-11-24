@@ -80,8 +80,12 @@ services:
       COLECCION_PARTIDOS: raw_matches
       MONGO_OUTPUT_COLLECTION: estadisticas
       SPARK_MASTER: local[*]
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      ELASTICSEARCH_INDEX_PREFIX: tarea3
     depends_on:
       mongodb:
+        condition: service_healthy
+      elasticsearch:
         condition: service_healthy
     profiles:
       - analytics
